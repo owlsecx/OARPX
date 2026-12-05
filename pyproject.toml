@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oarpx"
+version = "1.1"
+description = "OARPX: ARP spoof / MiTM + DNS spoof suite with recon, OS fingerprinting, port scan and live monitor. Part of the OwlSec Toolkit."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+dependencies = ["scapy", "requests"]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OARPX = "oarpx.cli:main"
+
+[tool.setuptools]
+packages = ["oarpx"]

@@ -1,58 +1,139 @@
-# 🦉 OARPX
+<h1 align="center">🦉 OARPX</h1>
+
+<p align="center"><b>ARP Spoof / MiTM + DNS Spoof Suite</b><br/>
+with recon, OS fingerprinting, port scanning and a live LAN monitor.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OAttack%20/%20Offensive-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-GPL--2.0-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.1-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python%203-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-scapy%20requests-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OARPX** — ARP Spoof / MiTM + DNS Spoof Suite
+<p align="center">
+  <a href="https://github.com/owlsecx/OARPX/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY** — OARPX actively intercepts traffic. Run only on networks you own or have explicit written authorisation to test. Unauthorised use is illegal.
 
 ---
 
 ## 📌 Overview
 
-OARPX is a Layer-2 interception and defensive auditing suite for ARP poisoning / man-in-the-middle and DNS spoofing on networks you are authorised to test. It combines ARP sweep reconnaissance, OS and vendor fingerprinting, host risk scoring and a live device monitor that watches hosts join and leave the LAN. An IP-forwarding guard enables forwarding for controlled MiTM and restores the original state on exit so the host is left clean.
+> 🔓 **OARPX is fully open source.** The complete source code is published in this
+> repository under the GNU GPL-3.0. Nothing is hidden: read it, build it, audit it.
+
+OARPX is a Layer-2 interception toolkit built on scapy. It poisons ARP caches to sit in the middle, optionally spoofs DNS answers for chosen domains, and — because you usually want to know what's on the wire first — it also does the recon: ARP sweeps with vendor lookup, passive/active OS fingerprinting, a quick port scanner, and a live monitor that tells you when a device joins or leaves the LAN.
 
 ---
 
 ## ✨ Features
 
-- ARP poisoning / MiTM engine with optional integrated DNS spoofing
-- LAN ARP scan with gateway auto-detection, interface listing and OUI vendor lookup
-- Host risk scoring from open ports and vendor heuristics
-- Live device monitor that tracks hosts joining and leaving the network
-- IP-forwarding guard that enables forwarding for MiTM and restores it on exit
-- Persistent DNS spoofing rules plus scan export to JSON / CSV
+1. **ARP Spoof** — bidirectional poisoning with IP-forwarding guard (restored on exit)
+2. **ARP + DNS** — poison plus selective DNS spoofing from your rule list
+3. **MAC Lookup** — OUI vendor resolution (built-in table + IEEE lookup, cached)
+4. **ARP Scan** — sweep a subnet, resolve vendors, score host risk
+5. **View Log** — revisit the last scan
+6. **DNS Rules** — manage persistent domain→IP spoof rules
+7. **Port Scan** — TCP connect or SYN scan, top-ports or custom ranges
+8. **Live Monitor** — watch join/leave events in real time
+9. **Export Scan** — write the last scan to JSON / CSV
 
 ---
 
 ## ⚙️ Requirements
 
 - **Linux**
-- **No Python installation needed** — runs as a standalone executable
+- Python 3.8+ — requires `scapy, requests`
+
+---
+
+## 📥 Install / Download
+
+**Prebuilt Linux x86-64 binary** — download `OARPX` from the
+[v1.0 release](https://github.com/owlsecx/OARPX/releases/tag/v1.0):
+
+```bash
+chmod +x OARPX
+./OARPX
+```
+
+**From source:**
+
+```bash
+git clone https://github.com/owlsecx/OARPX.git
+cd OARPX
+pip install scapy requests
+python3 OARPX --help
+```
 
 ---
 
 ## 🚀 Usage
 
 ```bash
-./OARPX
-./OARPX --version
-./OARPX --help
+sudo python3 OARPX        # interactive suite (the main interface)
+python3 OARPX --version
+python3 OARPX --help
 ```
+
+Run `./OARPX` with no arguments for the interactive menu where available. `--help` lists every option.
+
+---
+
+## 🗂️ Project layout
+
+```
+LICENSE
+README.md
+pyproject.toml
+.gitignore
+OARPX
+oarpx/
+oarpx/__init__.py
+oarpx/__main__.py
+oarpx/actions.py
+oarpx/cli.py
+oarpx/common.py
+oarpx/engine.py
+oarpx/fingerprint.py
+oarpx/net.py
+oarpx/portscan.py
+oarpx/state.py
+oarpx/ui.py
+oarpx/vendor.py
+```
+
+---
+
+## 🔍 Transparency
+
+OARPX is fully open source: the complete code is in this repository, so you can read
+exactly what it does. **No telemetry, no analytics, no licence check-in.** Verify it
+yourself — read the source.
+
+Release signing, GPL compliance and vulnerability reporting:
+[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+
+---
+
+## 🤝 Feedback
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/owlsecx/OARPX/issues). Pull requests are welcome.
 
 ---
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
+OARPX is part of the **OwlSec Toolkit**: 275+ original security and privacy tools,
+shipped in [Owl OS](https://github.com/owlsecx/owl-os).
 
 🔗 [owlsec.org](https://owlsec.org)
 
@@ -60,33 +141,6 @@ This tool is part of the **OwlSec** suite — a collection of 275+ security and 
 
 ## ©️ License
 
-**GNU General Public License v2.0** — © 2026 Owlsec LLC
+© 2026 Khaled.s.Haddad / Owlsec LLC
 
-This tool links against [Scapy](https://scapy.net/) (GPL-2.0), so the tool as a whole is distributed under GPL-2.0. Its full source code is published in this repository (`OARPX.py`).
-
-> Other OwlSec tools are separate, independent programs and remain proprietary. This license applies only to this repository.
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is closed-source. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OARPX --help   # watch every network call
-firejail --net=none ./OARPX --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+Released under the [GNU General Public License v3.0](LICENSE).
