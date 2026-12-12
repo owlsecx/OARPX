@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oarpx"
-version = "1.1"
+version = "1.0"
 description = "OARPX: ARP spoof / MiTM + DNS spoof suite with recon, OS fingerprinting, port scan and live monitor. Part of the OwlSec Toolkit."
 readme = "README.md"
 requires-python = ">=3.8"

@@ -5,11 +5,11 @@
 #  Purpose   : ARP poisoning, DNS spoofing, recon, live monitor
 #  Developer : khaled.s.haddad
 #  Website   : owlsec.org
-#  Version   : v1.1
+#  Version   : v1.0
 #  Year      : 2026
 # ============================================================
 #
-#  New in v1.1:
+#  Features:
 #    [+] Live device monitor — watch join/leave on LAN
 #    [+] Host risk scoring   — open ports + vendor heuristics
 #    [+] IP forwarding guard — enable for MiTM, restore on exit
@@ -103,7 +103,7 @@ SEP = f"{CY}" + "─" * 66 + f"{R}"
 TOOL_NAME = "OARPX"
 
 
-VERSION   = "1.1"
+VERSION   = "1.0"
 
 
 DEV       = "khaled.s.haddad"
