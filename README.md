@@ -6,7 +6,7 @@ with recon, OS fingerprinting, port scanning and a live LAN monitor.</p>
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--2.0-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/Python%203-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/Deps-scapy%20requests-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
@@ -27,7 +27,7 @@ with recon, OS fingerprinting, port scanning and a live LAN monitor.</p>
 ## 📌 Overview
 
 > 🔓 **OARPX is fully open source.** The complete source code is published in this
-> repository under the GNU GPL-3.0. Nothing is hidden: read it, build it, audit it.
+> repository under the GNU GPL-2.0. Nothing is hidden: read it, build it, audit it.
 
 OARPX is a Layer-2 interception toolkit built on scapy. It poisons ARP caches to sit in the middle, optionally spoofs DNS answers for chosen domains, and — because you usually want to know what's on the wire first — it also does the recon: ARP sweeps with vendor lookup, passive/active OS fingerprinting, a quick port scanner, and a live monitor that tells you when a device joins or leaves the LAN.
 
@@ -143,4 +143,7 @@ shipped in [Owl OS](https://github.com/owlsecx/owl-os).
 
 © 2026 Khaled.s.Haddad / Owlsec LLC
 
-Released under the [GNU General Public License v3.0](LICENSE).
+Released under the [GNU General Public License v2.0](LICENSE).
+
+This tool uses Scapy (GPL-2.0), so the tool as a whole is distributed
+under GPL-2.0.
