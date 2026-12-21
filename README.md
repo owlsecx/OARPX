@@ -14,7 +14,7 @@ with recon, OS fingerprinting, port scanning and a live LAN monitor.</p>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OARPX/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OARPX/releases/tag/v1.0.1"><b>⬇️ Download v1.0.1</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -57,7 +57,7 @@ OARPX is a Layer-2 interception toolkit built on scapy. It poisons ARP caches to
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OARPX` from the
-[v1.0 release](https://github.com/owlsecx/OARPX/releases/tag/v1.0):
+[v1.0.1 release](https://github.com/owlsecx/OARPX/releases/tag/v1.0.1):
 
 ```bash
 chmod +x OARPX
